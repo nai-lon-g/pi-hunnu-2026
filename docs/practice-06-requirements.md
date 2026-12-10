@@ -147,7 +147,7 @@ No tool call found in this session.
 
 ### 本地验证记录
 
-用假的 session branch 直接调用命令 handler，确认格式和空结果分支：
+先用假的 session branch 直接调用命令 handler，确认格式和空结果分支：
 
 ```text
 === with tool (last-tool) ===
@@ -167,5 +167,22 @@ Result:
 No tool call found in this session.
 ```
 
-另外用 `tsc --noEmit` 检查了扩展文件，类型检查通过；在仓库根目录执行 `node .\packages\coding-agent\dist\cli.js -p "/last-tool"` 不会触发模型请求，说明扩展命令能被 Pi 识别。真正的 TUI 展示还需要在组会演示时用交互模式确认一次。
+然后用 `--mode rpc` 启动真实的 Pi 进程，先让 Pi 读取 `handoff.txt`，再发送 `/last-tool`，实际收到了扩展的 `notify` 记录：
+
+```text
+Last tool: read
+Status: ok
+Arguments:
+{
+  "path": "handoff.txt",
+  "offset": null,
+  "limit": null
+}
+Result:
+待办：补充 README 的启动说明
+启动命令：npm run demo -- --profile cedar-582
+```
+
+这次验证说明扩展能被 Pi 加载，命令能拿到真实的 `toolResult` 和对应的 `toolCall` 参数；执行 `/last-tool` 后没有新的 `[P4] Agent 即将请求模型`，说明它不会额外请求模型。扩展文件也通过了 `tsc --noEmit` 类型检查。
+
 
