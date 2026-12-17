@@ -1,0 +1,48 @@
+=== 实践课7 正常路径测试 ===
+开始时间(UTC): 2026-12-17T07:51:57.894Z
+结束时间(UTC): 2026-12-17T07:52:05.066Z
+工作目录: D:\pi-hunnu-2026
+Node: v24.15.0
+启动命令: D:\Node.js\node.exe D:\pi-hunnu-2026\packages\coding-agent\dist\cli.js --mode rpc --approve --session-dir D:\pi-hunnu-2026\.artifacts\practice7\final\session --name practice7-normal-path-test
+模型: deepseek/deepseek-v4-pro
+会话: 01a282fc-8e26-74b5-b94b-22b2a9586302
+扩展命令已加载: last-tool
+
+[步骤 1]
+输入: 请用 read 工具读取当前目录的 handoff.txt，并告诉我文件内容。
+prompt 响应: {"disposition":"started"}
+tool_execution_start: {"toolName":"read","args":{"path":"D:/pi-hunnu-2026/handoff.txt","offset":null,"limit":null}}
+tool_execution_end: {"toolName":"read","isError":false,"durationMs":4}
+read 结果:
+待办：补充 README 的启动说明
+启动命令：npm run demo -- --profile test-877
+assistant 最终回复:
+handoff.txt 的内容是：
+
+```
+待办：补充 README 的启动说明
+启动命令：npm run demo -- --profile test-877
+```
+agent_settled: {"aborted":false}
+会话统计: {"userMessages":1,"assistantMessages":2,"toolCalls":1,"toolResults":1,"totalMessages":5,"tokensTotal":13650,"cost":0.001375088}
+
+[步骤 2]
+输入: /last-tool
+prompt 响应: {"disposition":"handled"}
+extension_ui_request (notify, info):
+Last tool: read
+Status: ok
+Arguments:
+{
+  "path": "D:/pi-hunnu-2026/handoff.txt",
+  "offset": null,
+  "limit": null
+}
+Result:
+待办：补充 README 的启动说明
+启动命令：npm run demo -- --profile test-877
+
+执行后会话统计: {"userMessages":1,"assistantMessages":2,"toolCalls":1,"toolResults":1,"totalMessages":5,"tokensTotal":13650,"cost":0.001375088}
+/last-tool 之后的非响应/非 UI 事件: 无
+新增模型请求: 无
+验收结果: 4/4 通过
